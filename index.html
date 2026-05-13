@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Primary SEO -->
+  <title>Mind Tally — Daily Trivia</title>
+  <meta name="description" content="A focused daily trivia challenge: 5 questions, one run. Track streaks, explore stats, and compete on Game Center leaderboards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kjmacaul.github.io/MindTally/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mind Tally" />
+  <meta property="og:title" content="Mind Tally — Daily Trivia" />
+  <meta property="og:description" content="5 questions a day. One run. Streaks, stats, and Game Center leaderboards." />
+  <meta property="og:url" content="https://kjmacaul.github.io/MindTally/" />
+  <meta property="og:image" content="https://kjmacaul.github.io/MindTally/og-image.png" />
+  <meta property="og:image:alt" content="Mind Tally app preview" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mind Tally — Daily Trivia" />
+  <meta name="twitter:description" content="5 questions a day. One run. Streaks, stats, and Game Center leaderboards." />
+  <meta name="twitter:image" content="https://kjmacaul.github.io/MindTally/og-image.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0b0f1a;
+      --muted: rgba(11,15,26,0.62);
+      --border: rgba(11,15,26,0.12);
+      --card: rgba(11,15,26,0.04);
+      --accent: #0a84ff;
+      --radius: 16px;
+      --max: 980px;
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0b0f1a;
+        --text: #f5f7ff;
+        --muted: rgba(245,247,255,0.62);
+        --border: rgba(245,247,255,0.14);
+        --card: rgba(245,247,255,0.06);
+        --accent: #0a84ff;
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 28px 20px; }
+
+    header{
+      position: sticky;
+      top: 0;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .mark{
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .navlinks{
+      display:flex;
+      gap: 16px;
+      align-items:center;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .navlinks a:hover{ color: var(--text); }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .12s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{
+      background: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+      color: white;
+    }
+
+    .hero{ padding: 52px 0 24px; }
+    h1{
+      margin: 0 0 12px;
+      font-size: clamp(34px, 5vw, 52px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 80ch;
+      margin: 0;
+    }
+    .cta{
+      margin-top: 18px;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .subtle{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+    }
+    .card{
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card h2{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section{ padding: 30px 0 8px; }
+    .sectionTitle{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .list{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){
+      .list{ grid-template-columns: 1fr; }
+    }
+    .item{
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .item strong{
+      display:block;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .item span{
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer{
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footerRow{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footerLinks{ display:flex; gap: 14px; flex-wrap: wrap; }
+    .footerLinks a{ color: var(--muted); font-weight: 600; }
+    .footerLinks a:hover{ color: var(--text); }
+  </style>
+
+  <!-- Structured data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Mind Tally",
+    "operatingSystem": "iOS",
+    "applicationCategory": "GameApplication",
+    "description": "A focused daily trivia challenge: 5 questions, one run. Track streaks, explore stats, and compete on Game Center leaderboards.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://kjmacaul.github.io/MindTally/"
+  }
+  </script>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <img class="mark" src="app-icon.png" alt="Mind Tally app icon" />
+        <div>Mind Tally</div>
+      </div>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#plus">Plus</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+
+      <a class="btn primary" id="appStoreLink" href="#">View on the App Store</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Daily trivia. One run. Better every day.</h1>
+    <p class="lead">
+      Mind Tally delivers a focused daily challenge: 5 questions, one attempt.
+      Improve your streak, explore your stats, and compete on Game Center leaderboards.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" id="appStoreLink2" href="#">Get Mind Tally</a>
+      <a class="btn" href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <div class="subtle">
+      Built for iPhone and iPad • Widget + Reminders • Cloud sync
+    </div>
+
+    <div class="grid" id="features">
+      <div class="card">
+        <h2>5-question daily challenge</h2>
+        <p>Fast, focused gameplay that fits into your day.</p>
+      </div>
+      <div class="card">
+        <h2>Streaks & stats</h2>
+        <p>Track high score, averages, history, and trends.</p>
+      </div>
+      <div class="card">
+        <h2>Game Center</h2>
+        <p>Daily, cumulative, and streak leaderboards — plus achievements.</p>
+      </div>
+      <div class="card">
+        <h2>Share your score</h2>
+        <p>Export a clean share card after each challenge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plus">
+    <div class="sectionTitle">Mind Tally Plus</div>
+    <div class="list">
+      <div class="item">
+        <strong>Ad-free</strong>
+        <span>Enjoy the daily challenge without interruptions.</span>
+      </div>
+      <div class="item">
+        <strong>Challenge review</strong>
+        <span>Revisit past challenges and your results.</span>
+      </div>
+      <div class="item">
+        <strong>Practice mode</strong>
+        <span>Replay completed challenges anytime.</span>
+      </div>
+      <div class="item">
+        <strong>Answer explanations</strong>
+        <span>Understand the reasoning or learn more about each answer.</span>
+      </div>
+      <div class="item">
+        <strong>Advanced stats</strong>
+        <span>See trends, strengths, and challenge history.</span>
+      </div>
+      <div class="item">
+        <strong>More polish</strong>
+        <span>Extra features, same simple daily routine.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footerRow">
+      <div>© <span id="year"></span> Mind Tally</div>
+      <div class="footerLinks">
+        <a href="privacy.html">Privacy Policy</a>
+        <a id="supportLink" href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const APP_STORE_URL = "https://apps.apple.com/app/id6758725788";
+  const SUPPORT_EMAIL = "mindtallyapp@gmail.com";
+
+  document.getElementById("appStoreLink").href = APP_STORE_URL;
+  document.getElementById("appStoreLink2").href = APP_STORE_URL;
+  document.getElementById("supportLink").href = "mailto:" + SUPPORT_EMAIL;
+</script>
+</body>
+</html>
